@@ -1,0 +1,51 @@
+{
+  "Rice": { "yield_per_acre": 2500, "cost_per_acre": 28000 },
+  "Wheat": { "yield_per_acre": 2200, "cost_per_acre": 26000 },
+  "Maize": { "yield_per_acre": 3000, "cost_per_acre": 24000 },
+  "Barley": { "yield_per_acre": 1800, "cost_per_acre": 22000 },
+  "Sorghum (Jowar)": { "yield_per_acre": 1200, "cost_per_acre": 20000 },
+  "Pearl Millet (Bajra)": { "yield_per_acre": 1400, "cost_per_acre": 19000 },
+  "Finger Millet (Ragi)": { "yield_per_acre": 1600, "cost_per_acre": 21000 },
+
+  "Sugarcane": { "yield_per_acre": 40000, "cost_per_acre": 35000 },
+  "Cotton": { "yield_per_acre": 800, "cost_per_acre": 30000 },
+  "Jute": { "yield_per_acre": 1800, "cost_per_acre": 25000 },
+
+  "Gram (Chickpea)": { "yield_per_acre": 1000, "cost_per_acre": 18000 },
+  "Pigeon Pea (Tur)": { "yield_per_acre": 900, "cost_per_acre": 20000 },
+  "Green Gram (Moong)": { "yield_per_acre": 700, "cost_per_acre": 16000 },
+  "Black Gram (Urad)": { "yield_per_acre": 650, "cost_per_acre": 15000 },
+  "Lentil (Masur)": { "yield_per_acre": 800, "cost_per_acre": 17000 },
+
+  "Groundnut": { "yield_per_acre": 1200, "cost_per_acre": 25000 },
+  "Mustard": { "yield_per_acre": 900, "cost_per_acre": 20000 },
+  "Soybean": { "yield_per_acre": 1300, "cost_per_acre": 23000 },
+  "Sunflower": { "yield_per_acre": 800, "cost_per_acre": 21000 },
+  "Sesame (Til)": { "yield_per_acre": 500, "cost_per_acre": 18000 },
+
+  "Potato": { "yield_per_acre": 10000, "cost_per_acre": 45000 },
+  "Onion": { "yield_per_acre": 9000, "cost_per_acre": 40000 },
+  "Tomato": { "yield_per_acre": 12000, "cost_per_acre": 50000 },
+  "Brinjal": { "yield_per_acre": 11000, "cost_per_acre": 42000 },
+  "Cabbage": { "yield_per_acre": 13000, "cost_per_acre": 38000 },
+  "Cauliflower": { "yield_per_acre": 12000, "cost_per_acre": 39000 },
+  "Chilli": { "yield_per_acre": 2500, "cost_per_acre": 35000 },
+  "Okra": { "yield_per_acre": 7000, "cost_per_acre": 32000 },
+
+  "Banana": { "yield_per_acre": 15000, "cost_per_acre": 60000 },
+  "Mango": { "yield_per_acre": 4000, "cost_per_acre": 35000 },
+  "Apple": { "yield_per_acre": 3000, "cost_per_acre": 45000 },
+  "Grapes": { "yield_per_acre": 8000, "cost_per_acre": 70000 },
+  "Orange": { "yield_per_acre": 5000, "cost_per_acre": 38000 },
+  "Papaya": { "yield_per_acre": 14000, "cost_per_acre": 40000 },
+
+  "Turmeric": { "yield_per_acre": 8000, "cost_per_acre": 60000 },
+  "Ginger": { "yield_per_acre": 7000, "cost_per_acre": 65000 },
+  "Coriander": { "yield_per_acre": 1200, "cost_per_acre": 18000 },
+  "Cumin": { "yield_per_acre": 700, "cost_per_acre": 22000 },
+  "Garlic": { "yield_per_acre": 6000, "cost_per_acre": 50000 },
+
+  "Fodder Maize": { "yield_per_acre": 20000, "cost_per_acre": 18000 },
+  "Berseem": { "yield_per_acre": 25000, "cost_per_acre": 20000 },
+  "Napier Grass": { "yield_per_acre": 30000, "cost_per_acre": 22000 }
+}

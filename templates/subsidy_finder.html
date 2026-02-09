@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+/* ===== PAGE BACKGROUND ===== */
+.subsidy-page {
+  background: linear-gradient(135deg, #0f5132, #198754);
+  min-height: 100vh;
+  padding: 40px 0;
+}
+
+/* ===== LEFT TEXT ===== */
+.left-info {
+  text-align: left;
+}
+
+.gov-title {
+  font-size: 60px;
+  font-weight: 800;
+  line-height: 1.05;          
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.gov-title span {
+  display: block;
+  color: #8df5b3;            
+  font-weight: 800;
+}
+
+.gov-desc {
+  font-size: 20px;
+  line-height: 1.6;
+  max-width: 520px;
+  color: #e6ffe6;
+}
+
+/* ===== FIND BOX ===== */
+.find-box {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.12);
+}
+
+/* ===== SCHEME CARD ===== */
+.scheme-card {
+  transition: transform 0.2s ease;
+}
+.scheme-card:hover {
+  transform: translateY(-4px);
+}
+
+.scheme-inner {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.08);
+  height: 100%;
+}
+
+/* ===== BUTTON ===== */
+.btn-green {
+  background-color: #f1b819;
+  color: white;
+  border: none;
+}
+.btn-green:hover {
+  background-color: #f1b819;
+}
+</style>
+
+<div class="subsidy-page">
+  <div class="container">
+
+    <!-- TOP SECTION -->
+    <div class="row align-items-center mb-5">
+
+      <!-- LEFT -->
+       <div class="col-md-6 left-info">
+        <h1 class="gov-title">
+            Government<br>
+            <span>Subsidy Finder</span>
+        </h1>
+        <p class="gov-desc">
+            Discover financial assistance programs, grants, and subsidies
+            available for your farming operations.<br>
+            Our database includes all major central and state government schemes.
+        </p>
+    </div>
+      <!-- RIGHT FORM -->
+      <div class="col-md-6">
+        <div class="find-box">
+
+          <h4 class="text-center mb-3">Find Your Subsidies</h4>
+
+          <!-- SUBSIDY TYPE -->
+          <div class="mb-3">
+            <label>Subsidy Type</label>
+            <select id="typeFilter" class="form-control" onchange="filterSchemes()">
+              <option value="">All Types</option>
+              {% for t in subsidy_types %}
+                <option value="{{ t }}">{{ t }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- SCHEME NAME -->
+          <div class="mb-3">
+            <label>Scheme Name</label>
+            <input type="text"
+                   id="searchInput"
+                   class="form-control"
+                   placeholder="Search scheme name..."
+                   onkeyup="filterSchemes()">
+          </div>
+
+          <div class="d-grid">
+            <button class="btn btn-green btn-lg" onclick="scrollToSchemes()">
+              Find Subsidies
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTRAL SCHEMES -->
+    <h3 class="text-white mb-4">Central Government Schemes </h3>
+
+    <div class="row" id="schemeContainer">
+
+      {% for scheme in central_schemes %}
+      <div class="col-md-6 mb-4 scheme-card"
+           data-name="{{ scheme.name | lower }}"
+           data-type="{{ scheme.type }}">
+
+        <div class="scheme-inner">
+
+          <span class="badge bg-primary mb-2">Central Scheme</span>
+
+          <h5 class="mt-2">💰 {{ scheme.name }}</h5>
+
+          <p class="mt-2">
+            <strong>Subsidy Category:</strong> {{ scheme.type }}
+          </p>
+
+          <p class="mt-3 text-muted">
+            {{ scheme.description }}
+          </p>
+
+          <div class="mt-4 d-flex justify-content-end">
+            <a href="{{ scheme.link }}"
+               target="_blank"
+               class="btn btn-green px-4">
+              Official Website
+            </a>
+          </div>
+
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+
+    <!-- STATE PORTAL -->
+    <div class="bg-white p-4 rounded mt-5">
+      <h4>State Government Subsidy Portals</h4>
+      <p class="text-muted">
+        Select your state to visit the official government portal containing all
+        state-specific agricultural subsidy schemes.
+      </p>
+
+      <select id="stateSelect" class="form-control mb-3">
+        <option value="">Select State</option>
+        {% for state in state_portals.keys() %}
+          <option value="{{ state }}">{{ state }}</option>
+        {% endfor %}
+      </select>
+
+      <p id="statePortalText"></p>
+    </div>
+
+    <!-- MYSCHEME -->
+    <div class="text-center mt-5">
+      <a href="https://www.myscheme.gov.in"
+         target="_blank"
+         class="btn btn-green btn-lg">
+        Explore More Schemes on MyScheme Portal
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ✅ STATE PORTAL JSON -->
+<script id="state-portals-data" type="application/json">
+  {{ state_portals | tojson }}
+</script>
+
+<!-- ✅ MAIN JAVASCRIPT -->
+<script>
+function filterSchemes() {
+  let search = document.getElementById("searchInput").value.toLowerCase();
+  let type = document.getElementById("typeFilter").value;
+
+  document.querySelectorAll(".scheme-card").forEach(card => {
+    let name = card.dataset.name;
+    let schemeType = card.dataset.type;
+
+    let show = name.includes(search) && (!type || schemeType === type);
+    card.style.display = show ? "block" : "none";
+  });
+}
+
+function scrollToSchemes() {
+  document.getElementById("schemeContainer").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+const portals = JSON.parse(
+  document.getElementById("state-portals-data").textContent
+);
+
+document.getElementById("stateSelect").addEventListener("change", function () {
+  let state = this.value;
+  let text = document.getElementById("statePortalText");
+
+  if (state && portals[state]) {
+    text.innerHTML =
+      "<b>Official portal for " + state + ":</b> " +
+      "<a href='" + portals[state] + "' target='_blank'>" +
+      portals[state] +
+      "</a>";
+  } else {
+    text.innerHTML = "";
+  }
+});
+</script>
+
+{% endblock %}

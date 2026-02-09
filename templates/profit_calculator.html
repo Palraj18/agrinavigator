@@ -1,0 +1,83 @@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profit.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container profit-wrapper">
+<h2 class="page-title">🌾 ROI & Profit Analysis</h2>
+
+<!-- 1️⃣ PROFIT CALCULATOR -->
+<div class="calculator-box">
+  <h5>⚙️ Profit Calculator</h5>
+
+  <div class="input-row">
+    <select id="crop">
+      {% for crop in crops %}
+        <option value="{{ crop }}">{{ crop }}</option>
+      {% endfor %}
+    </select>
+
+    <input id="area" type="number" value="450" placeholder="Land Area (acres)">
+    <input id="price" type="number" value="21" placeholder="Market Price (₹/kg)">
+  </div>
+
+  <button onclick="calculateProfit()">calculate Profit</button>
+</div>
+
+<!-- 2️⃣ PROFIT SUMMARY -->
+<div id="summary" class="summary-box hidden">
+  <h5>₹ profitSummary</h5>
+
+  <div class="summary-cards">
+    <div class="card revenue">
+      <span id="revenue"></span>
+      <p>Total Revenue</p>
+    </div>
+
+    <div class="card cost">
+      <span id="cost"></span>
+      <p>Total Cost</p>
+    </div>
+
+    <div class="card profit">
+      <span id="profit"></span>
+      <p>NetProfit</p>
+    </div>
+
+    <div class="card roi">
+      <span id="roi"></span>
+      <p>ROI</p>
+    </div>
+  </div>
+</div>
+
+<!-- 3️⃣ ANALYSIS -->
+<div class="analysis-row hidden" id="analysis">
+  <div class="analysis-box">
+    <h6>📉 <span class="selected-crop"></span> Cost Analysis</h6>
+    <p>costPerAcre: ₹<span id="costAcre"></span></p>
+    <p>costPerKg: ₹<span id="costKg"></span></p>
+    <p>totalArea: <span id="areaOut"></span> acres</p>
+  </div>
+
+  <div class="analysis-box">
+    <h6>📈 <span class="selected-crop"></span> Revenue Analysis</h6>
+    <p>totalYield: <span id="yield"></span> kg</p>
+    <p>sellingPrice: ₹<span id="sell"></span>/kg</p>
+    <p class="green">profitPerKg: ₹<span id="profitKg"></span></p>
+    <p class="green">profitMargin: <span id="margin"></span>%</p>
+  </div>
+</div>
+<!-- 4️⃣ PIE CHART -->
+<div class="chart-box hidden" id="chartBox">
+  <canvas id="profitChart"></canvas>
+  <p class="chart-title">PIE CHART</p>
+</div>
+
+<button class="download-btn hidden" id="downloadBtn">Download Report</button>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/profit.js') }}"></script>
+{% endblock %}

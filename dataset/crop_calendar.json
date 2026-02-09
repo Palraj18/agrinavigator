@@ -1,0 +1,366 @@
+[
+
+  {
+    "crop": "Wheat",
+    "season": "Rabi",
+    "type": "Cereal",
+    "description": "Major Rabi cereal crop",
+    "sowing_months": [10,11,12],
+    "growing_months": [1,2],
+    "harvesting_months": [3,4]
+  },
+  {
+    "crop": "Rice",
+    "season": "Kharif",
+    "type": "Cereal",
+    "description": "Major Kharif cereal crop",
+    "sowing_months": [6,7],
+    "growing_months": [8,9],
+    "harvesting_months": [10,11]
+  },
+  {
+    "crop": "Maize",
+    "season": "Kharif",
+    "type": "Cereal",
+    "description": "Fast growing cereal",
+    "sowing_months": [6,7],
+    "growing_months": [8],
+    "harvesting_months": [9,10]
+  },
+  {
+    "crop": "Barley",
+    "season": "Rabi",
+    "type": "Cereal",
+    "description": "Winter cereal crop",
+    "sowing_months": [10,11],
+    "growing_months": [12,1,2],
+    "harvesting_months": [3,4]
+  },
+  {
+    "crop": "Jowar (Sorghum)",
+    "season": "Kharif",
+    "type": "Cereal",
+    "description": "Coarse cereal crop",
+    "sowing_months": [6,7],
+    "growing_months": [8,9],
+    "harvesting_months": [10,11]
+  },
+  {
+    "crop": "Bajra (Pearl Millet)",
+    "season": "Kharif",
+    "type": "Cereal",
+    "description": "Drought tolerant cereal",
+    "sowing_months": [6,7],
+    "growing_months": [8],
+    "harvesting_months": [9,10]
+  },
+  {
+    "crop": "Ragi",
+    "season": "Kharif",
+    "type": "Cereal",
+    "description": "Finger millet crop",
+    "sowing_months": [6,7],
+    "growing_months": [8,9],
+    "harvesting_months": [10]
+  },
+  {
+    "crop": "Oats",
+    "season": "Rabi",
+    "type": "Cereal",
+    "description": "Fodder and cereal crop",
+    "sowing_months": [10,11],
+    "growing_months": [12,1],
+    "harvesting_months": [2,3]
+  },
+  {
+    "crop": "Foxtail Millet",
+    "season": "Kharif",
+    "type": "Cereal",
+    "description": "Minor millet crop",
+    "sowing_months": [6,7],
+    "growing_months": [8],
+    "harvesting_months": [9]
+  },
+  {
+    "crop": "Little Millet",
+    "season": "Kharif",
+    "type": "Cereal",
+    "description": "Short duration millet",
+    "sowing_months": [6],
+    "growing_months": [7,8],
+    "harvesting_months": [9]
+  },
+
+  {
+    "crop": "Chickpea",
+    "season": "Rabi",
+    "type": "Pulse",
+    "description": "Major pulse crop",
+    "sowing_months": [10,11],
+    "growing_months": [12,1],
+    "harvesting_months": [2,3]
+  },
+  {
+    "crop": "Pigeon Pea",
+    "season": "Kharif",
+    "type": "Pulse",
+    "description": "Long duration pulse",
+    "sowing_months": [6,7],
+    "growing_months": [8,9,10],
+    "harvesting_months": [12,1]
+  },
+  {
+    "crop": "Green Gram",
+    "season": "Zaid",
+    "type": "Pulse",
+    "description": "Short duration pulse",
+    "sowing_months": [3,4],
+    "growing_months": [5],
+    "harvesting_months": [6]
+  },
+  {
+    "crop": "Black Gram",
+    "season": "Kharif",
+    "type": "Pulse",
+    "description": "Protein rich pulse",
+    "sowing_months": [6,7],
+    "growing_months": [8],
+    "harvesting_months": [9,10]
+  },
+  {
+    "crop": "Lentil",
+    "season": "Rabi",
+    "type": "Pulse",
+    "description": "Winter pulse crop",
+    "sowing_months": [10,11],
+    "growing_months": [12,1],
+    "harvesting_months": [2,3]
+  },
+  {
+    "crop": "Field Pea",
+    "season": "Rabi",
+    "type": "Pulse",
+    "description": "Cool season pulse",
+    "sowing_months": [10,11],
+    "growing_months": [12,1],
+    "harvesting_months": [2]
+  },
+  {
+    "crop": "Cowpea",
+    "season": "Kharif",
+    "type": "Pulse",
+    "description": "Dual purpose pulse",
+    "sowing_months": [6,7],
+    "growing_months": [8],
+    "harvesting_months": [9]
+  },
+  {
+    "crop": "Horse Gram",
+    "season": "Kharif",
+    "type": "Pulse",
+    "description": "Hardy pulse crop",
+    "sowing_months": [7],
+    "growing_months": [8,9],
+    "harvesting_months": [10]
+  },
+  {
+    "crop": "Rajma",
+    "season": "Kharif",
+    "type": "Pulse",
+    "description": "Kidney bean crop",
+    "sowing_months": [6],
+    "growing_months": [7,8],
+    "harvesting_months": [9]
+  },
+  {
+    "crop": "Moth Bean",
+    "season": "Kharif",
+    "type": "Pulse",
+    "description": "Arid region pulse",
+    "sowing_months": [7],
+    "growing_months": [8],
+    "harvesting_months": [9]
+  },
+
+  {
+    "crop": "Mustard",
+    "season": "Rabi",
+    "type": "Oilseed",
+    "description": "Major oilseed crop",
+    "sowing_months": [10,11],
+    "growing_months": [12,1],
+    "harvesting_months": [2,3]
+  },
+  {
+    "crop": "Groundnut",
+    "season": "Kharif",
+    "type": "Oilseed",
+    "description": "Oil and food crop",
+    "sowing_months": [6,7],
+    "growing_months": [8,9],
+    "harvesting_months": [10,11]
+  },
+  {
+    "crop": "Soybean",
+    "season": "Kharif",
+    "type": "Oilseed",
+    "description": "Protein rich oilseed",
+    "sowing_months": [6,7],
+    "growing_months": [8,9],
+    "harvesting_months": [10]
+  },
+  {
+    "crop": "Sunflower",
+    "season": "Zaid",
+    "type": "Oilseed",
+    "description": "Short duration oilseed",
+    "sowing_months": [1,2],
+    "growing_months": [3],
+    "harvesting_months": [4,5]
+  },
+  {
+    "crop": "Sesame",
+    "season": "Kharif",
+    "type": "Oilseed",
+    "description": "Til crop",
+    "sowing_months": [6],
+    "growing_months": [7,8],
+    "harvesting_months": [9]
+  },
+  {
+    "crop": "Linseed",
+    "season": "Rabi",
+    "type": "Oilseed",
+    "description": "Flax seed crop",
+    "sowing_months": [10],
+    "growing_months": [11,12,1],
+    "harvesting_months": [2]
+  },
+  {
+    "crop": "Castor",
+    "season": "Kharif",
+    "type": "Oilseed",
+    "description": "Industrial oil crop",
+    "sowing_months": [6],
+    "growing_months": [7,8,9],
+    "harvesting_months": [10,11]
+  },
+  {
+    "crop": "Safflower",
+    "season": "Rabi",
+    "type": "Oilseed",
+    "description": "Dryland oilseed",
+    "sowing_months": [10],
+    "growing_months": [11,12,1],
+    "harvesting_months": [2]
+  },
+  {
+    "crop": "Niger",
+    "season": "Kharif",
+    "type": "Oilseed",
+    "description": "Minor oilseed",
+    "sowing_months": [6],
+    "growing_months": [7,8],
+    "harvesting_months": [9]
+  },
+  {
+    "crop": "Palm Oil",
+    "season": "Perennial",
+    "type": "Oilseed",
+    "description": "Plantation oil crop",
+    "sowing_months": [6,7],
+    "growing_months": [8,9,10,11,12,1,2],
+    "harvesting_months": [3,4,5]
+  },
+
+  {
+    "crop": "Tomato",
+    "season": "Zaid",
+    "type": "Vegetable",
+    "description": "Popular vegetable crop",
+    "sowing_months": [1,2,3],
+    "growing_months": [4],
+    "harvesting_months": [5,6]
+  },
+  {
+    "crop": "Onion",
+    "season": "Rabi",
+    "type": "Vegetable",
+    "description": "Bulb vegetable crop",
+    "sowing_months": [10,11,12],
+    "growing_months": [1],
+    "harvesting_months": [2,3,4]
+  },
+  {
+    "crop": "Potato",
+    "season": "Rabi",
+    "type": "Vegetable",
+    "description": "Tuber crop",
+    "sowing_months": [10,11],
+    "growing_months": [12],
+    "harvesting_months": [1,2]
+  },
+  {
+    "crop": "Cotton",
+    "season": "Kharif",
+    "type": "Cash Crop",
+    "description": "Major fibre crop",
+    "sowing_months": [4,5],
+    "growing_months": [6,7,8,9],
+    "harvesting_months": [10,11,12]
+  },
+  {
+    "crop": "Sugarcane",
+    "season": "Annual",
+    "type": "Cash Crop",
+    "description": "Long duration crop",
+    "sowing_months": [2,3],
+    "growing_months": [4,5,6,7,8,9,10,11],
+    "harvesting_months": [12,1,2]
+  },
+  {
+    "crop": "Mango",
+    "season": "Perennial",
+    "type": "Fruit",
+    "description": "Tropical fruit crop",
+    "sowing_months": [6,7],
+    "growing_months": [8,9,10,11,12,1,2,3],
+    "harvesting_months": [4,5,6]
+  },
+  {
+    "crop": "Banana",
+    "season": "Perennial",
+    "type": "Fruit",
+    "description": "Year-round fruit crop",
+    "sowing_months": [6,7,8],
+    "growing_months": [9,10,11,12,1,2],
+    "harvesting_months": [3,4,5]
+  },
+  {
+    "crop": "Apple",
+    "season": "Perennial",
+    "type": "Fruit",
+    "description": "Temperate fruit crop",
+    "sowing_months": [12,1],
+    "growing_months": [2,3,4,5],
+    "harvesting_months": [8,9,10]
+  },
+  {
+    "crop": "Chilli",
+    "season": "Kharif",
+    "type": "Spice",
+    "description": "Important spice crop",
+    "sowing_months": [6,7],
+    "growing_months": [8,9],
+    "harvesting_months": [11,12]
+  },
+  {
+    "crop": "Berseem",
+    "season": "Rabi",
+    "type": "Fodder",
+    "description": "Green fodder crop",
+    "sowing_months": [10,11],
+    "growing_months": [12,1,2],
+    "harvesting_months": [1,2,3,4]
+  }
+]
