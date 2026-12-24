@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, jsonify
+import math
 import joblib
 import numpy as np
 import os
@@ -268,10 +269,23 @@ def ai_chat():
 #---------------------------------------------------
 @app.route("/calculate-profit", methods=["POST"])
 def calculate_profit():
-    data = request.json
-    crop = data["crop"]
-    area = float(data["area"])
-    price = float(data["price"])
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify(error="Expected a JSON object."), 400
+    crop = data.get("crop")
+    if not isinstance(crop, str) or crop not in CROP_DATA:
+        return jsonify(error="Select a supported crop."), 400
+
+    message = "Enter positive numbers for area and market price."
+    try:
+        if any(isinstance(data.get(key), bool) for key in ("area", "price")):
+            return jsonify(error=message), 400
+        area = float(data.get("area"))
+        price = float(data.get("price"))
+    except (TypeError, ValueError, OverflowError):
+        return jsonify(error=message), 400
+    if not all(math.isfinite(value) and value > 0 for value in (area, price)):
+        return jsonify(error=message), 400
 
     crop_info = CROP_DATA[crop]
 
@@ -281,7 +295,11 @@ def calculate_profit():
     total_yield = yield_per_acre * area
     total_cost = cost_per_acre * area
     revenue = total_yield * price
+    if not all(math.isfinite(value) and value > 0 for value in (total_yield, total_cost, revenue)):
+        return jsonify(error="Calculation outside the supported range."), 400
     profit = revenue - total_cost
+    if not all(math.isfinite(profit / value * 100) for value in (total_cost, revenue, total_yield)):
+        return jsonify(error="Calculation outside the supported range."), 400
     roi = round((profit / total_cost) * 100, 2)
 
     return jsonify({
