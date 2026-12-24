@@ -58,31 +58,35 @@ To get this project up and running on your local machine, follow these steps:
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository_url>
-cd "Crop Yield Prediction"
+git clone https://github.com/Palraj18/agrinavigator.git
+cd agrinavigator
 ```
 
-### 2. Create a Virtual Environment (Recommended)
+### 2. Check the Python version
 
-```bash
-python -m venv venv
+Use Python 3.10 to match the minor version in [runtime.txt](runtime.txt). The repository includes a `venv` directory from another machine. Create your own environment next to the checkout so you don't overwrite tracked files.
+
+### 3. Create and activate the environment for your shell
+
+Windows PowerShell:
+
+```powershell
+py -3.10 -m venv ..\agrinavigator-env
+..\agrinavigator-env\Scripts\Activate.ps1
 ```
 
-### 3. Activate the Virtual Environment
-
-- **On Windows:**
-  ```bash
-  .\venv\Scripts\activate
-  ```
-- **On macOS/Linux:**
-  ```bash
-  source venv/bin/activate
-  ```
-
-### 4. Install Dependencies
+macOS or Linux:
 
 ```bash
-pip install -r requirements.txt
+python3.10 -m venv ../agrinavigator-env
+source ../agrinavigator-env/bin/activate
+```
+
+### 4. Install and check dependencies
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 ### 5. Train the Models (if not already trained)
@@ -130,4 +134,4 @@ Refer to the `app.py` file for the exact request payload and response structure 
 
 ## Contributing
 
-Contributions are welcome! If you have suggestions for improvements, bug fixes, or new features, please feel free to open an issue or submit a pull request. 
+Contributions are welcome! If you have suggestions for improvements, bug fixes, or new features, please feel free to open an issue or submit a pull request.
