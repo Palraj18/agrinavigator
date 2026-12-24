@@ -1,7 +1,25 @@
 let chart;
+let revision = 0;
+
+function clearReport() {
+  revision++;
+  for (const id of ["summary", "analysis", "chartBox", "downloadBtn"]) {
+    document.getElementById(id).classList.add("hidden");
+  }
+}
+
+for (const id of ["crop", "area", "price"]) {
+  document.getElementById(id).addEventListener("input", clearReport);
+}
 
 function calculateProfit() {
+  clearReport();
+  const current = revision;
   const cropDropdown = document.getElementById("crop");
+  if (!cropDropdown.value || ![area.value, price.value].every(v => Number.isFinite(Number(v)) && Number(v) > 0)) {
+    alert("Select a crop and enter positive numbers for area and market price.");
+    return;
+  }
   const selectedCropName = cropDropdown.options[cropDropdown.selectedIndex].text;
 
   fetch("/calculate-profit", {
@@ -13,8 +31,16 @@ function calculateProfit() {
       price: price.value
     })
   })
-    .then(res => res.json())
+    .then(async res => {
+      const data = await res.json();
+      if (!res.ok) {
+        if (current === revision) alert(data.error || "Could not calculate profit.");
+        return null;
+      }
+      return data;
+    })
     .then(d => {
+      if (!d || current !== revision) return;
       // 1. SHOW SECTIONS
       summary.classList.remove("hidden");
       analysis.classList.remove("hidden");
@@ -42,6 +68,11 @@ function calculateProfit() {
       margin.innerText = d.profitMargin;
 
       renderChart(d);
+    })
+    .catch(() => {
+      if (current !== revision) return;
+      clearReport();
+      alert("Could not load the profit report. Please try again.");
     });
 }
 
