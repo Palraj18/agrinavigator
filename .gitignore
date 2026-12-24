@@ -1,0 +1,18 @@
+# Local Python environments and bytecode
+/.venv/
+/venv/
+/env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local settings and notebook scratch data
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+/instance/
